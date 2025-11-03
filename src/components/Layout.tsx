@@ -1,6 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Wallet, Trophy, User } from "lucide-react";
+import { Home, Wallet, Trophy, User, Ticket } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -8,12 +10,14 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
+  const { t } = useTranslation();
   
   const navItems = [
-    { path: "/", icon: Home, label: "Ana Səhifə" },
-    { path: "/wallet", icon: Wallet, label: "Cüzdan" },
-    { path: "/results", icon: Trophy, label: "Nəticələr" },
-    { path: "/profile", icon: User, label: "Profil" },
+    { path: "/", icon: Home, label: t("common.home") },
+    { path: "/tickets", icon: Ticket, label: t("common.myTickets") },
+    { path: "/wallet", icon: Wallet, label: t("common.wallet") },
+    { path: "/results", icon: Trophy, label: t("common.results") },
+    { path: "/profile", icon: User, label: t("common.profile") },
   ];
 
   return (
@@ -28,6 +32,7 @@ export default function Layout({ children }: LayoutProps) {
               LotoAZ
             </span>
           </Link>
+          <LanguageSwitcher />
         </div>
       </header>
 

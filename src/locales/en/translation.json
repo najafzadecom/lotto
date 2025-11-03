@@ -1,0 +1,84 @@
+{
+  "common": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "home": "Home",
+    "results": "Results",
+    "myTickets": "My Tickets",
+    "notFound": "Page Not Found",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "name": "Name",
+    "forgotPassword": "Forgot Password?",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?",
+    "loginSuccess": "Logged in successfully",
+    "registerSuccess": "Registered successfully",
+    "logoutSuccess": "Logged out successfully"
+  },
+  "home": {
+    "upcomingDraws": "Upcoming Draws",
+    "pastDraws": "Past Draws",
+    "buyTicket": "Buy Ticket",
+    "drawDetails": "Draw Details",
+    "jackpot": "Jackpot",
+    "drawDate": "Draw Date"
+  },
+  "wallet": {
+    "balance": "Balance",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "transactions": "Transactions",
+    "amount": "Amount",
+    "date": "Date",
+    "type": "Type",
+    "status": "Status"
+  },
+  "tickets": {
+    "selectNumbers": "Select your numbers",
+    "randomPick": "Random Pick",
+    "clearSelection": "Clear Selection",
+    "buyNow": "Buy Now",
+    "ticketPrice": "Ticket Price",
+    "ticketNumber": "Ticket Number",
+    "purchaseDate": "Purchase Date",
+    "drawDate": "Draw Date",
+    "numbers": "Numbers"
+  },
+  "results": {
+    "winningNumbers": "Winning Numbers",
+    "drawNumber": "Draw Number",
+    "drawDate": "Draw Date",
+    "jackpotAmount": "Jackpot Amount",
+    "winners": "Winners",
+    "noWinners": "No Winners",
+    "finished": "Finished",
+    "timeFormat": {
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    }
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "passwordMismatch": "Passwords do not match",
+    "minLength": "Must be at least {{length}} characters",
+    "maxLength": "Must be at most {{length}} characters",
+    "serverError": "Server error, please try again",
+    "invalidCredentials": "Invalid email or password"
+  }
+}

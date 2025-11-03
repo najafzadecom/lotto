@@ -1,0 +1,84 @@
+{
+  "common": {
+    "login": "Daxil ol",
+    "register": "Qeydiyyat",
+    "logout": "Çıxış",
+    "profile": "Profil",
+    "wallet": "Pul kisəsi",
+    "home": "Ana səhifə",
+    "results": "Nəticələr",
+    "myTickets": "Biletlərim",
+    "notFound": "Səhifə tapılmadı",
+    "submit": "Təsdiq et",
+    "cancel": "Ləğv et",
+    "save": "Yadda saxla",
+    "delete": "Sil",
+    "edit": "Redaktə et",
+    "back": "Geri"
+  },
+  "auth": {
+    "email": "E-poçt",
+    "password": "Şifrə",
+    "confirmPassword": "Şifrəni təsdiq et",
+    "name": "Ad",
+    "forgotPassword": "Şifrəni unutmusunuz?",
+    "alreadyHaveAccount": "Artıq hesabınız var?",
+    "dontHaveAccount": "Hesabınız yoxdur?",
+    "loginSuccess": "Uğurla daxil oldunuz",
+    "registerSuccess": "Uğurla qeydiyyatdan keçdiniz",
+    "logoutSuccess": "Uğurla çıxış etdiniz"
+  },
+  "home": {
+    "upcomingDraws": "Gələcək tirajlar",
+    "pastDraws": "Keçmiş tirajlar",
+    "buyTicket": "Bilet al",
+    "drawDetails": "Tiraj detalları",
+    "jackpot": "Cekpot",
+    "drawDate": "Tiraj tarixi"
+  },
+  "wallet": {
+    "balance": "Balans",
+    "deposit": "Məbləğ yüklə",
+    "withdraw": "Məbləğ çıxar",
+    "transactions": "Əməliyyatlar",
+    "amount": "Məbləğ",
+    "date": "Tarix",
+    "type": "Növ",
+    "status": "Status"
+  },
+  "tickets": {
+    "selectNumbers": "Nömrələrinizi seçin",
+    "randomPick": "Təsadüfi seçim",
+    "clearSelection": "Seçimi təmizlə",
+    "buyNow": "İndi al",
+    "ticketPrice": "Bilet qiyməti",
+    "ticketNumber": "Bilet nömrəsi",
+    "purchaseDate": "Alış tarixi",
+    "drawDate": "Tiraj tarixi",
+    "numbers": "Nömrələr"
+  },
+  "results": {
+    "winningNumbers": "Qazanan nömrələr",
+    "drawNumber": "Tiraj nömrəsi",
+    "drawDate": "Tiraj tarixi",
+    "jackpotAmount": "Cekpot məbləği",
+    "winners": "Qaliblər",
+    "noWinners": "Qalib yoxdur",
+    "finished": "Başa çatıb",
+    "timeFormat": {
+      "days": "g",
+      "hours": "s",
+      "minutes": "d",
+      "seconds": "s"
+    }
+  },
+  "errors": {
+    "required": "Bu sahə tələb olunur",
+    "invalidEmail": "Yanlış e-poçt ünvanı",
+    "passwordMismatch": "Şifrələr uyğun gəlmir",
+    "minLength": "Ən azı {{length}} simvol olmalıdır",
+    "maxLength": "Ən çox {{length}} simvol olmalıdır",
+    "serverError": "Server xətası, zəhmət olmasa yenidən cəhd edin",
+    "invalidCredentials": "Yanlış e-poçt və ya şifrə"
+  }
+}

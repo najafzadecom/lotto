@@ -5,30 +5,54 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { authService, RegisterData } from "@/lib/auth";
+import { useTranslation } from "react-i18next";
 
 export default function Register() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleRegister = (e: React.FormEvent) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!name || !email || !password || !confirmPassword) {
-      toast.error("Bütün xanaları doldurun");
+      toast.error(t("errors.required"));
       return;
     }
     
     if (password !== confirmPassword) {
-      toast.error("Şifrələr uyğun gəlmir");
+      toast.error(t("errors.passwordMismatch"));
       return;
     }
+
+    setIsLoading(true);
     
-    localStorage.setItem("isAuthenticated", "true");
-    toast.success("Qeydiyyat uğurla tamamlandı!");
-    navigate("/");
+    try {
+      const registerData: RegisterData = {
+        name,
+        email,
+        password,
+        password_confirmation: confirmPassword
+      };
+      
+      const success = await authService.register(registerData);
+      
+      if (success) {
+        toast.success(t("auth.registerSuccess"));
+        navigate("/");
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      toast.error(t("errors.serverError"));
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -38,13 +62,13 @@ export default function Register() {
           <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg mb-4">
             <span className="text-3xl font-bold text-primary-foreground">L</span>
           </div>
-          <CardTitle className="text-2xl font-bold">Qeydiyyat</CardTitle>
+          <CardTitle className="text-2xl font-bold">{t("common.register")}</CardTitle>
           <CardDescription>Yeni hesab yaradaraq başlayın</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleRegister} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Ad Soyad</Label>
+              <Label htmlFor="name">{t("auth.name")}</Label>
               <Input
                 id="name"
                 placeholder="Ad Soyadınız"
@@ -54,7 +78,7 @@ export default function Register() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t("auth.email")}</Label>
               <Input
                 id="email"
                 type="email"
@@ -65,7 +89,7 @@ export default function Register() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Şifrə</Label>
+              <Label htmlFor="password">{t("auth.password")}</Label>
               <Input
                 id="password"
                 type="password"
@@ -76,7 +100,7 @@ export default function Register() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Şifrəni təsdiqlə</Label>
+              <Label htmlFor="confirmPassword">{t("auth.confirmPassword")}</Label>
               <Input
                 id="confirmPassword"
                 type="password"
@@ -86,15 +110,19 @@ export default function Register() {
                 className="bg-secondary/50"
               />
             </div>
-            <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity">
-              Qeydiyyatdan keç
+            <Button 
+              type="submit" 
+              className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity"
+              disabled={isLoading}
+            >
+              {isLoading ? "Qeydiyyat aparılır..." : t("common.register")}
             </Button>
           </form>
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
-              Artıq hesabınız var?{" "}
+              {t("auth.alreadyHaveAccount")}{" "}
               <Link to="/login" className="text-primary hover:underline font-medium">
-                Daxil ol
+                {t("common.login")}
               </Link>
             </p>
           </div>

@@ -10,6 +10,7 @@ import DrawDetails from "./pages/DrawDetails";
 import Wallet from "./pages/Wallet";
 import Results from "./pages/Results";
 import Profile from "./pages/Profile";
+import MyTickets from "./pages/MyTickets";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/wallet" element={<Wallet />} />
           <Route path="/results" element={<Results />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/tickets" element={<MyTickets />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

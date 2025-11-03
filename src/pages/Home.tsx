@@ -1,38 +1,35 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "@/components/Layout";
 import DrawCard from "@/components/DrawCard";
+import { drawsApi } from "@/lib/api";
+import { authService } from "@/lib/auth";
+import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
-const mockDraws = [
-  {
-    id: "1",
-    name: "Həftəlik Super Loto",
-    prize: "50,000 AZN",
-    endTime: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
-    ticketPrice: "5 AZN",
-  },
-  {
-    id: "2",
-    name: "Mega Jackpot",
-    prize: "100,000 AZN",
-    endTime: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
-    ticketPrice: "10 AZN",
-  },
-  {
-    id: "3",
-    name: "Gündəlik Şans",
-    prize: "10,000 AZN",
-    endTime: new Date(Date.now() + 12 * 60 * 60 * 1000),
-    ticketPrice: "2 AZN",
-  },
-];
+
+interface Draw {
+  id: string;
+  name: string;
+  prize: string;
+  endTime: string;  // API-dən gələn məlumat
+  ticketPrice: string; // API-dən gələn məlumat
+  timeLeft?: string;
+}
 
 export default function Home() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  // Çəkilişləri əldə etmək üçün sorğu
+  const { data: draws, isLoading, error } = useQuery({
+    queryKey: ['draws'],
+    queryFn: drawsApi.getActiveDraws,
+  });
 
   useEffect(() => {
-    const isAuthenticated = localStorage.getItem("isAuthenticated");
-    if (!isAuthenticated) {
+    // İstifadəçinin giriş edib-etmədiyini yoxlamaq
+    if (!authService.isLoggedIn()) {
       navigate("/login");
     }
   }, [navigate]);
@@ -42,18 +39,39 @@ export default function Home() {
       <div className="space-y-6">
         <div className="text-center space-y-2">
           <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Aktiv Çekilişlər
+            {t("home.upcomingDraws")}
           </h1>
           <p className="text-muted-foreground">
             Şansınızı sınayın və böyük mükafatlar qazanın!
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {mockDraws.map((draw) => (
-            <DrawCard key={draw.id} {...draw} />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="text-center py-10">
+            <p>Yüklənir...</p>
+          </div>
+        ) : error ? (
+          <div className="text-center py-10">
+            <p className="text-red-500">{t("errors.serverError")}</p>
+          </div>
+        ) : draws && draws.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {draws.map((draw: Draw) => (
+              <DrawCard 
+                key={draw.id} 
+                id={draw.id}
+                name={draw.name}
+                prize={draw.prize}
+                endTime={new Date(draw.endTime)}
+                ticketPrice={draw.ticketPrice}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-10">
+            <p>Hazırda aktiv çəkiliş yoxdur.</p>
+          </div>
+        )}
       </div>
     </Layout>
   );
